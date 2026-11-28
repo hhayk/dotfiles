@@ -1,5 +1,10 @@
 return {
   {
+    "nvim-treesitter/nvim-treesitter",
+    lazy = false,
+    opts = { ensure_installed = { "rust" } },
+  },
+  {
     "mrcjkb/rustaceanvim",
     version = "^6", -- Recommended
     init = function()
@@ -44,10 +49,30 @@ return {
   },
   {
     "rust-lang/rust.vim",
+    enable = false,
     ft = "rust",
     lazy = false,
     init = function()
       vim.g.rustfmt_autosave = 1
+    end,
+  },
+  {
+    "ASoldo/rust-lifetimes.nvim",
+    ft = "rust",
+    config = function()
+      local ok, mod = pcall(require, "rust_lifetimes")
+      if ok and type(mod.setup) == "function" then
+        mod.setup()
+      else
+        vim.notify("rust-lifetimes.nvim: require('rust_lifetimes') failed", vim.log.levels.ERROR)
+        return
+      end
+      vim.schedule(function()
+        local buf = vim.api.nvim_get_current_buf()
+        if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "rust" then
+          pcall(vim.cmd.RustLifetimesRefresh)
+        end
+      end)
     end,
   },
 }

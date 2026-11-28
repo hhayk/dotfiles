@@ -74,9 +74,6 @@ return {
     end,
   },
   {
-    "nvim-lua/plenary.nvim",
-  },
-  {
     "mfussenegger/nvim-dap",
     config = function()
       -- Debug settings
